@@ -61,7 +61,12 @@ selections.fotomontagem=["w2","w3","w1"];
 // Miniatura leve (img/mini, até 1200 px) na página; a foto original só abre na tela cheia.
 // width/height reservam o espaço antes de a imagem carregar, para o mosaico não pular.
 const mini=path=>/^img\/(acervo|wix|modelagem)\//.test(path||'')?path.replace(/^img\//,'img/mini/'):path;
-const photo=(id,style='hero-image',loading='lazy',alt='')=>{const full=photos[id],size=(window.IMG_DIMS||{})[full];
+// Descrição das fotos (alt) pela categoria, para o Google Imagens
+const altLabels={externas:'Perspectiva 3D externa',internas:'Perspectiva 3D interna',plantas:'Planta humanizada','master-plan':'Master plan em 3D',fotomontagem:'Fotomontagem de arquitetura',estandes:'Estande em 3D','modelagem-arquitetura':'Modelagem 3D de arquitetura',assets:'Modelagem 3D de mobiliário',arquitetura:'Projeto de arquitetura',interiores:'Projeto de interiores'};
+let altByKey=null;
+const altFor=id=>{if(!altByKey){altByKey={};Object.entries(selections).forEach(([c,keys])=>{if(altLabels[c])keys.forEach(k=>{altByKey[k]=altByKey[k]||altLabels[c]})})}
+ return altByKey[id]?altByKey[id]+' · Saulo Morais':'';};
+const photo=(id,style='hero-image',loading='lazy',alt=altFor(id))=>{const full=photos[id],size=(window.IMG_DIMS||{})[full];
  return '<img class="'+style+'" src="'+mini(full)+'" data-full="'+full+'"'+(size?' width="'+size[0]+'" height="'+size[1]+'"':'')+' alt="'+alt+'" loading="'+loading+'" decoding="async">';};
 let backdropKey=null;
 function setBackdrop(key){
@@ -163,9 +168,13 @@ const serviceEntries = [
 function renderServices(){
  const headings = {pt:'Serviços',en:'Services',es:'Servicios'};
  const column = {pt:1,en:2,es:3}[language];
- const rows = serviceEntries.map(entry=>{
+ // Página própria de cada serviço (HTML estático em /<slug>/, feita para o Google)
+ const pages=['arquiteto-pocos-de-caldas','execucao-de-obra','desenhos-tecnicos-bim','perspectivas-3d','planta-humanizada','filmes-de-arquitetura','modelagem-3d','master-plan','fotomontagem','estandes','books-imobiliarios',''];
+ const more={pt:'Saiba mais',en:'Learn more',es:'Más información'}[language];
+ const rows = serviceEntries.map((entry,i)=>{
   const [title,description] = entry[column];
-  return '<li class="service-entry"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+entry[0]+'"/></svg><div><h2>'+title+'</h2><p>'+description+'</p></div></li>';
+  const link=pages[i]?' <a class="service-more" href="/'+pages[i]+'/">'+more+' →</a>':'';
+  return '<li class="service-entry"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+entry[0]+'"/></svg><div><h2>'+(pages[i]?'<a href="/'+pages[i]+'/">'+title+'</a>':title)+'</h2><p>'+description+link+'</p></div></li>';
  }).join('');
  return '<section class="wrap information-page"><h1>'+headings[language]+'</h1><ul class="service-list">'+rows+'</ul></section>';
 }
