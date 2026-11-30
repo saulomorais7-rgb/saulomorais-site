@@ -10,13 +10,14 @@ const work=[
 ['fotomontagem','Fotomontagem',"w2",'Inserção do modelo 3D em uma fotografia real do local. Câmera, escala e perspectiva alinhadas, com luz e sombras ajustadas para mostrar como a proposta se encaixa no entorno.'],
 ['assets','Modelagem de assets',3,'Modelagem de mobiliário, equipamentos e elementos sob medida para compor cenas 3D. Geometria e materiais preparados de acordo com a escala e a proximidade da câmera.'],
 ['estandes','Estandes',2,'Imagens 3D de estandes para feiras e eventos. As perspectivas ajudam a avaliar a circulação, a visibilidade da marca e a iluminação antes da montagem.'],
-['interatividade','Interatividade',0,'Tours virtuais e experiências interativas permitem que o cliente percorra o projeto no próprio ritmo, escolha os ambientes e explore os detalhes antes da obra.']
+['interatividade','Interatividade',0,'Tours virtuais e experiências interativas permitem que o cliente percorra o projeto no próprio ritmo, escolha os ambientes e explore os detalhes antes da obra.'],
+['books','Books',1,'Books de vendas para lançamento de empreendimentos, com perspectivas, plantas humanizadas, textos e identidade visual. Folheie as páginas abaixo ou abra o PDF completo.']
 ];
-const groups=['Projeto','Projeto','Archviz','Archviz','Archviz','Archviz','Archviz','Modelagem','Archviz','Modelagem','Archviz','Archviz'];
+const groups=['Projeto','Projeto','Marketing Imobiliário','Marketing Imobiliário','Marketing Imobiliário','Marketing Imobiliário','Marketing Imobiliário','Modelagem','Marketing Imobiliário','Modelagem','Marketing Imobiliário','Marketing Imobiliário','Marketing Imobiliário'];
 const number=i=>String(i+1).padStart(2,'0');
 const chapters=[
  ['projeto','Projetos','Arquitetura e interiores',['arquitetura','interiores']],
- ['archviz','Archviz','Imagens e filmes',['externas','internas','plantas','filmes','master-plan','estandes','fotomontagem']],
+ ['archviz','Marketing Imobiliário','Imagens, filmes e books',['externas','internas','plantas','filmes','books','master-plan','estandes','fotomontagem']],
  ['modelagem','Modelagem','Edifícios e objetos',['modelagem-arquitetura','assets']]
 ];
 const index=()=>'<div class="montage">'+chapters.map(([id,title,label])=>'<a class="tile '+id+'" href="#'+id+'">'+photo(covers[id])+'<span class="tile-title"><small>'+label+'</small><strong>'+title+'</strong></span><span class="tile-arrow" aria-hidden="true">↗</span></a>').join('')+'</div>';
@@ -27,6 +28,16 @@ const films=[{"poster":"film-22","src":"media/filme-22.mp4"},
  {"src":"media/wix/2026-10-29_c0_e036932d.mp4","vertical":true},
  {"src":"media/wix/2026-03-13_freepik-1280x720-24fps-71188_b3714471.mp4"}];
 const covers={"projeto":1,"archviz":"w3","modelagem":21};
+// Books de vendas: cada página vira uma imagem (abre em tela cheia) e o PDF completo fica para baixar/abrir.
+const books=[{title:'Charlotte',subtitle:'Residencial · Poços de Caldas · EVA Construtora e Incorporadora',dir:'img/books/charlotte/',pages:16,pdf:'media/books/charlotte-book-de-vendas.pdf'}];
+books.forEach((book,b)=>{for(let p=1;p<=book.pages;p++)photos['book'+b+'-'+p]=book.dir+'p'+String(p).padStart(2,'0')+'.jpg'});
+function bookGallery(){
+ return books.map((book,b)=>'<article class="book">'+
+  '<div class="book-head"><div><h2>'+book.title+'</h2><p class="tag">'+book.subtitle+'</p></div>'+
+  '<a class="book-pdf" href="'+book.pdf+'" target="_blank" rel="noopener">'+localized('Abrir PDF')+' ↗</a></div>'+
+  '<div class="book-pages">'+Array.from({length:book.pages},(_,i)=>photo('book'+b+'-'+(i+1),'gallery-photo','lazy',book.title+' · '+localized('página')+' '+(i+1))).join('')+'</div>'+
+  '</article>').join('');
+}
 // Acervo migrado do Wix (js/acervo-wix.js): soma as imagens às categorias do portfólio
 Object.entries(window.WIX_ACERVO||{}).forEach(([key,[category,path]])=>{
  photos[key]=path;
@@ -102,7 +113,7 @@ function filmGallery(title){
  return '<div class="film-gallery">'+players.join('')+'</div>';
 }
 // Capa escolhida por ele para o cartão (sem mudar a ordem da galeria)
-const cardCovers={externas:'w14',internas:'w29'};
+const cardCovers={externas:'w14',internas:'w29',books:'book0-1'};
 function archvizCards(ids){
  return '<div class="archviz-grid">'+ids.map(id=>{
   const [,title]=work.find(row=>row[0]===id);
@@ -288,15 +299,15 @@ function render(){
  else if(id==='blog') page=wrap('04 / Blog · Textos de estreia','Blog','<details class="article"><summary>O que uma planta humanizada ajuda a decidir</summary><p>Experimente comparar duas opções de layout com o mobiliário na mesma escala. Uma mesa pode caber nas duas, mas a circulação muda quando as cadeiras estão em uso. A planta humanizada torna essa diferença visível antes de avançar para a perspectiva.</p></details><details class="article"><summary>Como escolher a primeira câmera de uma fachada</summary><p>Uma vista ao nível da rua mostra como se chega ao edifício. Uma vista mais alta explica como ele ocupa o terreno. A primeira imagem pode responder à pergunta que mais importa naquela etapa do projeto.</p></details>');
  else if(id==='archviz'){
   page='<section class="wrap archviz-stage"><div class="archviz-opening">'+photo(covers.archviz,'hero-image','eager')+
-   '<h1>Archviz</h1></div>'+archvizCards(chapter[3])+
+   '<h1>Marketing Imobiliário</h1></div>'+archvizCards(chapter[3])+
    '<p><a href="#projetos">← Voltar a Trabalhos</a></p></section>';
  }
  else if(chapter) page=wrap('Portfólio / '+chapter[2],chapter[1],links(chapter[3])+'<p><a href="#projetos">← Todos os projetos</a></p>');
  else if(i>=0){
   const [,title,count,copy]=work[i];
-  const gallery=id==='filmes'?filmGallery(title):selections[id]?'<div class="real-gallery">'+selections[id].map((image,index)=>photo(image,'gallery-photo','lazy',(id==='assets'?image:localized(({fotomontagem:'Vista aérea urbana',externas:'Perspectiva externa',internas:'Perspectiva interna'})[id]||title)+' '+(index+1)))).join('')+'</div>':count===0?'<p class="empty tag">'+localized('Em breve')+'</p>':'<p class="empty tag">'+count+(id==='filmes'?' filmes':' imagens')+' · seleção do acervo pendente</p>';
+  const gallery=id==='filmes'?filmGallery(title):id==='books'?bookGallery():selections[id]?'<div class="real-gallery">'+selections[id].map((image,index)=>photo(image,'gallery-photo','lazy',(id==='assets'?image:localized(({fotomontagem:'Vista aérea urbana',externas:'Perspectiva externa',internas:'Perspectiva interna'})[id]||title)+' '+(index+1)))).join('')+'</div>':count===0?'<p class="empty tag">'+localized('Em breve')+'</p>':'<p class="empty tag">'+count+(id==='filmes'?' filmes':' imagens')+' · seleção do acervo pendente</p>';
   const parent=chapters.find(chapter=>chapter[3].includes(id));
-  const back=parent?.[0]==='archviz'?'<p><a href="#archviz">← Voltar a Archviz</a></p>':'<p><a href="#projetos">← Todos os projetos</a></p>';
+  const back=parent?.[0]==='archviz'?'<p><a href="#archviz">← Voltar a Marketing Imobiliário</a></p>':'<p><a href="#projetos">← Todos os projetos</a></p>';
   const text=copy?'<p class="intro">'+copy+'</p>':'';
   page=wrap(number(i)+' / '+groups[i],title,text+gallery+back);
  } else page=wrap('Portfólio','Projetos',index());
@@ -311,7 +322,7 @@ const dictionary=new Map([
  ['Explorar trabalhos ','Explore work '],['Em breve','Coming soon'],['Pausar movimento','Pause motion'],['Retomar movimento','Resume motion'],['Arraste ou use as setas para trocar a imagem','Drag or use the arrow keys to change the image'],['Trabalhos','Work'],['← Voltar a Trabalhos','← Back to Work'],['Vista aérea urbana','Urban aerial view'],['← Voltar a Archviz','← Back to Archviz'],['Perspectiva externa','Exterior rendering'],['Perspectiva interna','Interior rendering'],['Imagem do acervo','Portfolio image'],['Perspectiva externa · imagem do acervo','Exterior rendering · portfolio image'],
 ['Projetos','Projects'],['Projetos ↗','Projects ↗'],['Sobre','About'],['Sobre ↗','About ↗'],['Serviços','Services'],['Contato','Contact'],['Contato ↗','Contact ↗'],['Voltar ao início ↑','Back to top ↑'],['Arquiteto e urbanista','Architect and urban planner'],
 ['Saulo Morais · Arquiteto e urbanista','Saulo Morais · Architect and urban planner'],['Arquitetura','Architecture'],['em cena.','in focus.'],['Explorar Projetos ↗','Explore Projects ↗'],['Ver cena ⤢','View scene ⤢'],['Acender a luz ☼','Lights on ☼'],['Apagar a luz ☾','Lights off ☾'],
-['01 / Estudo visual','01 / Visual study'],['Imagem conceitual gerada para o protótipo','Concept image generated for this prototype'],['01 / Portfólio','01 / Portfolio'],['Portfólio','Portfolio'],['Projeto','Design'],['Arquitetura e interiores','Architecture and interiors'],['Imagens e filmes','Images and films'],['Modelagem','3D modeling'],['Edifícios e objetos','Buildings and objects'],['Movimento','Motion'],
+['01 / Estudo visual','01 / Visual study'],['Imagem conceitual gerada para o protótipo','Concept image generated for this prototype'],['01 / Portfólio','01 / Portfolio'],['Portfólio','Portfolio'],['Projeto','Design'],['Arquitetura e interiores','Architecture and interiors'],['Imagens e filmes','Images and films'],['Imagens, filmes e books','Images, films and books'],['Marketing Imobiliário','Real estate marketing'],['← Voltar a Marketing Imobiliário','← Back to Real estate marketing'],['Abrir PDF','Open PDF'],['página','page'],['Modelagem','3D modeling'],['Edifícios e objetos','Buildings and objects'],['Movimento','Motion'],
 ['Montagem conceitual · recortes da cena de abertura','Concept montage · crops from the opening scene'],['Imagens conceituais · acervo a selecionar','Concept images · portfolio selection pending'],['Estudo visual · imagem conceitual','Visual study · concept image'],['Fechar ×','Close ×'],
 ['Do projeto de um espaço à imagem que permite percorrê-lo. Explore por disciplina.','From designing a space to creating an image that lets you experience it. Explore by discipline.'],
 ['02 / Sobre mim','02 / About me'],['Sou Saulo Morais, arquiteto e urbanista. Trabalho com arquitetura, interiores e visualização 3D.','I’m Saulo Morais, an architect and urban planner working across architecture, interiors and 3D visualization.'],
@@ -332,7 +343,8 @@ const englishWork=[
  ['Photomontage','A 3D model inserted into a real photograph of the site. Camera angle, scale and perspective are matched, and lighting and shadows adjusted to show how the proposal fits into its surroundings.'],
  ['3D asset modeling','Modeling of furniture, equipment and custom elements for 3D scenes. Geometry and materials are prepared for the scale of the object and its distance from the camera.'],
  ['Exhibition stands','3D renderings of stands for trade shows and events. The views help assess circulation, brand visibility and lighting before installation.'],
- ['Interactive','Virtual tours and interactive experiences let clients walk through the project at their own pace, choose rooms and explore details before construction.']
+ ['Interactive','Virtual tours and interactive experiences let clients walk through the project at their own pace, choose rooms and explore details before construction.'],
+ ['Sales books','Sales books for launching developments, with renderings, furnished floor plans, copy and visual identity. Browse the pages below or open the full PDF.']
 ];
 work.forEach(([,title,,copy],i)=>{dictionary.set(title,englishWork[i][0]);if(copy)dictionary.set(copy,englishWork[i][1])});
 const spanish=new Map(Object.entries({
@@ -343,7 +355,7 @@ const spanish=new Map(Object.entries({
  'Architect and urban planner':'Arquitecto y urbanista','Saulo Morais · Architect and urban planner':'Saulo Morais · Arquitecto y urbanista',
  'Architecture':'Arquitectura','in focus.':'en escena.','Explore Projects ↗':'Explorar proyectos ↗','View scene ⤢':'Ver escena ⤢','Lights on ☼':'Encender la luz ☼','Lights off ☾':'Apagar la luz ☾',
  '01 / Visual study':'01 / Estudio visual','Portfolio image':'Imagen del portafolio','Portfolio':'Portafolio','Design':'Diseño',
- 'Architecture and interiors':'Arquitectura e interiores','Images and films':'Imágenes y películas','3D modeling':'Modelado 3D','Buildings and objects':'Edificios y objetos','Motion':'Movimiento',
+ 'Architecture and interiors':'Arquitectura e interiores','Images and films':'Imágenes y películas','Images, films and books':'Imágenes, películas y books','Real estate marketing':'Marketing inmobiliario','← Back to Real estate marketing':'← Volver a Marketing inmobiliario','Open PDF':'Abrir PDF','page':'página','3D modeling':'Modelado 3D','Buildings and objects':'Edificios y objetos','Motion':'Movimiento',
  'Close ×':'Cerrar ×','Exterior rendering · portfolio image':'Perspectiva exterior · imagen del portafolio','Urban aerial view':'Vista aérea urbana','← Back to Archviz':'← Volver a Archviz','← All projects':'← Todos los proyectos','Exterior rendering':'Perspectiva exterior','Interior rendering':'Perspectiva interior',
  'From designing a space to creating an image that lets you experience it. Explore by discipline.':'Del diseño de un espacio a la imagen que permite recorrerlo. Explora por disciplina.',
  'About me':'Sobre mí','I’m Saulo Morais, an architect and urban planner working across architecture, interiors and 3D visualization.':'Soy Saulo Morais, arquitecto y urbanista. Trabajo en arquitectura, interiores y visualización 3D.',
@@ -368,7 +380,8 @@ const spanishWork=[
  ['Fotomontaje','Inserción de un modelo 3D en una fotografía real del lugar. Cámara, escala, perspectiva, luz y sombras ajustadas para mostrar cómo se integra la propuesta en su entorno.'],
  ['Modelado de objetos 3D','Modelado de mobiliario, equipamiento y elementos a medida para escenas 3D. La geometría y los materiales se preparan según la escala del objeto y su distancia a la cámara.'],
  ['Estands para ferias','Imágenes 3D de estands para ferias y eventos. Las perspectivas ayudan a evaluar la circulación, la visibilidad de la marca y la iluminación antes del montaje.'],
- ['Interactividad','Los recorridos virtuales y las experiencias interactivas permiten recorrer el proyecto al propio ritmo, elegir los ambientes y explorar los detalles antes de la obra.']
+ ['Interactividad','Los recorridos virtuales y las experiencias interactivas permiten recorrer el proyecto al propio ritmo, elegir los ambientes y explorar los detalles antes de la obra.'],
+ ['Books de ventas','Books de ventas para el lanzamiento de emprendimientos, con perspectivas, plantas amuebladas, textos e identidad visual. Hojea las páginas abajo o abre el PDF completo.']
 ];
 englishWork.forEach(([title,copy],i)=>{
  spanish.set(title,spanishWork[i][0]);
