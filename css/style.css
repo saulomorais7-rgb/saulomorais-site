@@ -523,3 +523,7 @@ footer{flex-wrap:wrap}
 .book-pages .gallery-photo:first-child{grid-column:1 / -1}
 .book-pages .gallery-photo:hover{transform:translateY(-3px);filter:brightness(1.04)}
 @media(max-width:760px){.book-pages{grid-template-columns:1fr}}
+
+/* Títulos de Trabalhos com mais de uma palavra (ex.: Marketing Imobiliário): espaço entre as palavras */
+.ltr-word{display:inline-flex;white-space:nowrap;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.work-word{column-gap:.26em}

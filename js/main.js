@@ -519,7 +519,9 @@ const workDecks={
  modelagem:()=>[covers.modelagem,...(selections['modelagem-arquitetura']||[]),...(selections.assets||[])]
 };
 function splitLetters(text){
- return [...text].map((ch,i)=>'<span class="ltr" style="--i:'+i+'" data-l="'+ch+'">'+ch+'</span>').join('');
+ // Letras agrupadas por palavra: o espaço entre palavras vem do gap do .work-word (flex), que ignora espaços em texto.
+ let i=0;
+ return text.split(' ').map(word=>'<span class="ltr-word">'+[...word].map(ch=>'<span class="ltr" style="--i:'+(i++)+'" data-l="'+ch+'">'+ch+'</span>').join('')+'</span>').join('');
 }
 function workIndex(){
  const still=motion.matches;
