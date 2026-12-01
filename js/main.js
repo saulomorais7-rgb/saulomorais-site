@@ -230,17 +230,17 @@ function renderAbout(){
 const CONTACT={whatsapp:'(35) 99908-8020',phone:'',email:'info@saulomorais.com',city:'Rua Capitão Afonso Junqueira, Centro, Poços de Caldas, Minas Gerais',linkedin:'',instagram:'',web3key:'3d03a926-b694-4559-abfd-80771b773b19',form:'saulomorais7@gmail.com'};
 // web3key: chave pública do Web3Forms (conta smorais@saulomorais.com, 30/11/2026) — tem prioridade. form: FormSubmit (reserva, lento).
 const contactText={
- pt:{title:'Contato',intro:'Descreva brevemente o seu projeto (arquitetura, marketing imobiliário ou modelagem 3D), com local e prazo. Retorno em até um dia útil.',
+ pt:{title:'Contato',intro:'Conte um pouco sobre o seu projeto: arquitetura, marketing imobiliário ou modelagem 3D. A resposta costuma sair no mesmo dia.',
   wa:'WhatsApp',tel:'Telefone',mail:'E-mail',loc:'Endereço',remote:'Atendimento em todo o Brasil e no exterior, de forma remota.',
   form:'Mande uma mensagem',name:'Nome',reply:'E-mail ou telefone para resposta',service:'Serviço',msg:'Mensagem',sendWa:'Enviar pelo WhatsApp',sendMail:'Enviar mensagem',sending:'Enviando…',wait:'Enviando a sua mensagem. Isso pode levar até um minuto; não feche a página.',sent:'Mensagem enviada! Obrigado pelo contato; a resposta chega em breve.',fail:'Não foi possível enviar agora. Tente de novo ou escreva para o e-mail ao lado.',
   services:['Perspectivas 3D','Plantas humanizadas','Filme de arquitetura','Master plan','Projeto de arquitetura','Projeto de interiores','Execução de obra','Modelagem 3D','Outro'],
   hello:'Olá, Saulo! Vim pelo site.',required:'Preencha o nome, um contato para resposta e a mensagem.'},
- en:{title:'Contact',intro:'Briefly describe your project (architecture, real estate marketing or 3D modeling), including location and timeline. Replies within one business day.',
+ en:{title:'Contact',intro:'Tell me a little about your project: architecture, real estate marketing or 3D modeling. Replies usually go out the same day.',
   wa:'WhatsApp',tel:'Phone',mail:'Email',loc:'Address',remote:'Working remotely with clients across Brazil and abroad.',
   form:'Send a message',name:'Name',reply:'Email or phone for the reply',service:'Service',msg:'Message',sendWa:'Send via WhatsApp',sendMail:'Send message',sending:'Sending…',wait:'Sending your message. This can take up to a minute; please keep this page open.',sent:'Message sent! Thank you for getting in touch; you will hear back soon.',fail:'The message could not be sent right now. Please try again or write to the email address alongside.',
   services:['3D renderings','Rendered floor plans','Architectural film','Master plan','Architectural design','Interior design','Construction','3D modeling','Other'],
   hello:'Hi Saulo! I found you through your website.',required:'Please fill in your name, a contact for the reply and your message.'},
- es:{title:'Contacto',intro:'Describa brevemente su proyecto (arquitectura, marketing inmobiliario o modelado 3D), con ubicación y plazo. Respuesta en hasta un día hábil.',
+ es:{title:'Contacto',intro:'Cuénteme un poco sobre su proyecto: arquitectura, marketing inmobiliario o modelado 3D. La respuesta suele salir el mismo día.',
   wa:'WhatsApp',tel:'Teléfono',mail:'Correo',loc:'Dirección',remote:'Atención remota en todo Brasil y en el exterior.',
   form:'Envíe un mensaje',name:'Nombre',reply:'Correo o teléfono para la respuesta',service:'Servicio',msg:'Mensaje',sendWa:'Enviar por WhatsApp',sendMail:'Enviar mensaje',sending:'Enviando…',wait:'Enviando su mensaje. Puede tardar hasta un minuto; no cierre la página.',sent:'¡Mensaje enviado! Gracias por el contacto; la respuesta llegará pronto.',fail:'No fue posible enviar ahora. Inténtelo de nuevo o escriba al correo indicado.',
   services:['Perspectivas 3D','Plantas humanizadas','Película de arquitectura','Master plan','Proyecto de arquitectura','Proyecto de interiores','Ejecución de obra','Modelado 3D','Otro'],
