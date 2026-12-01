@@ -45,13 +45,12 @@ function bookGallery(){
 const sites=[{title:'Charlotte',subtitle:'Residencial · Poços de Caldas · EVA Construtora e Incorporadora',url:'charlotte/',label:'saulomorais.com/charlotte',image:'img/sites/charlotte.jpg'}];
 sites.forEach((site,s)=>{photos['site'+s]=site.image});
 function siteGallery(){
- return sites.map((site,s)=>'<article class="site-card">'+
-  '<a class="site-preview" href="'+site.url+'" target="_blank" rel="noopener" aria-label="'+localized('Visitar o site')+' '+site.title+'">'+
-  '<span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><span>'+site.label+'</span></span>'+
-  photo('site'+s,'site-shot','lazy',localized('Prévia do site')+' '+site.title)+'</a>'+
-  '<div class="book-head"><div><h2>'+site.title+'</h2><p class="tag">'+site.subtitle+'</p></div>'+
-  '<a class="book-pdf" href="'+site.url+'" target="_blank" rel="noopener">'+localized('Visitar o site')+' ↗</a></div>'+
-  '</article>').join('');
+ // Cada site é um cartão: prévia pequena em moldura de navegador; o cartão inteiro abre o site.
+ return '<div class="site-grid">'+sites.map((site,s)=>'<a class="site-card" href="'+site.url+'" target="_blank" rel="noopener">'+
+  '<span class="site-preview"><span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><span>'+site.label+'</span></span>'+
+  photo('site'+s,'site-shot','lazy',localized('Prévia do site')+' '+site.title)+'</span>'+
+  '<span class="site-info"><strong>'+site.title+'</strong><small>'+site.subtitle+'</small>'+
+  '<span class="site-go">'+localized('Visitar o site')+' ↗</span></span></a>').join('')+'</div>';
 }
 // Acervo migrado do Wix (js/acervo-wix.js): soma as imagens às categorias do portfólio
 Object.entries(window.WIX_ACERVO||{}).forEach(([key,[category,path]])=>{
