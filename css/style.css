@@ -412,6 +412,8 @@ body.about-page .site-backdrop-image,body.services-page .site-backdrop-image,bod
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 }
 @media(prefers-reduced-motion:reduce){.reel-clip{transition:none;transform:none}}
+/* Clipes verticais do Charlotte (5 s): sem o zoom de 8 s, que cortava no meio e fazia a imagem "tremer"; só a fusão */
+.reel-clip.reel-tall,.reel-clip.reel-tall.is-on{transform:none;transition:opacity 1.4s ease}
 
 /* Trabalhos — título editorial (teste): serifada itálica, menor, cor areia, sem animação */
 .work-title{display:grid;gap:10px}
