@@ -205,17 +205,17 @@ function renderServices(){
 const aboutText = {
  pt: ['Sobre', [
   'Arquiteto e urbanista com 15 anos de experiência em empresas de engenharia, escritórios de arquitetura, construtoras e visualização 3D.',
-  'Formado pela PUC Minas, construí minha trajetória transitando entre essas áreas, no Brasil e no exterior. Essa vivência me deu uma visão ampla de todo o processo, da concepção do projeto à venda, e me permite integrar as diferentes disciplinas para que conversem entre si e resultem nas melhores soluções para cada projeto.',
+  'Formado pela PUC Minas, construí minha trajetória transitando entre essas áreas, no Brasil e no exterior. Essa vivência me deu uma visão ampla de todo o processo e me permite integrar as diferentes disciplinas para que conversem entre si e resultem nas melhores soluções para cada projeto.',
   'Desenvolvo projetos de arquitetura integrados às estratégias de venda e de marketing imobiliário, produzindo perspectivas, plantas humanizadas, filmes e modelos 3D que apresentam o empreendimento com clareza e acompanham cada etapa, do lançamento à comercialização.'
  ]],
  en: ['About', [
   'Architect and urban planner with 15 years of experience at engineering firms, architecture practices, construction companies and in 3D visualization.',
-  'A PUC Minas graduate, I built my career moving across these fields, in Brazil and abroad. This experience gave me a broad view of the whole process, from design concept to sale, and lets me integrate the different disciplines so they work together and lead to the best solution for each project.',
+  'A PUC Minas graduate, I built my career moving across these fields, in Brazil and abroad. This experience gave me a broad view of the whole process and lets me integrate the different disciplines so they work together and lead to the best solution for each project.',
   'I develop architectural projects integrated with sales and real estate marketing strategies, producing renderings, furnished floor plans, films and 3D models that present each development clearly and support every stage, from launch to sales.'
  ]],
  es: ['Sobre mí', [
   'Arquitecto y urbanista con 15 años de experiencia en empresas de ingeniería, estudios de arquitectura, constructoras y visualización 3D.',
-  'Graduado en la PUC Minas, construí mi trayectoria transitando entre estas áreas, en Brasil y en el exterior. Esta experiencia me dio una visión amplia de todo el proceso, de la concepción del proyecto a la venta, y me permite integrar las distintas disciplinas para que dialoguen entre sí y lleven a las mejores soluciones para cada proyecto.',
+  'Graduado en la PUC Minas, construí mi trayectoria transitando entre estas áreas, en Brasil y en el exterior. Esta experiencia me dio una visión amplia de todo el proceso y me permite integrar las distintas disciplinas para que dialoguen entre sí y lleven a las mejores soluciones para cada proyecto.',
   'Desarrollo proyectos de arquitectura integrados a las estrategias de venta y de marketing inmobiliario, produciendo perspectivas, plantas amuebladas, películas y modelos 3D que presentan el emprendimiento con claridad y acompañan cada etapa, del lanzamiento a la comercialización.'
  ]]
 };
