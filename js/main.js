@@ -551,7 +551,7 @@ function workIndex(){
    '<span class="work-arrow" aria-hidden="true">↗</span></a></li>';
  }).join('');
  return '<section class="work-index">'+
-  '<video class="work-film" muted loop playsinline preload="auto" poster="'+photos['film-22']+'"'+' aria-hidden="true"><source src="media/filme-22.mp4" type="video/mp4"></video>'+
+  '<img class="work-film" src="'+photos['film-22']+'" alt="" aria-hidden="true" decoding="async">'+
   '<div class="work-shade" aria-hidden="true"></div>'+
   '<div class="work-inner"><div class="work-top"><div class="work-title"><h1 class="work-heading">Trabalhos</h1></div><p class="work-hint tag">'+localized('Do projeto de um espaço à imagem que permite percorrê-lo. Explore por disciplina.')+'</p></div>'+
   '<ol class="work-list">'+items+'</ol></div>'+
@@ -564,7 +564,7 @@ function initWorkIndex(){
  const stage=document.querySelector('main .work-index');
  if(!stage)return;
  const film=stage.querySelector('.work-film');
- if(film&&!motion.matches)smoothPlay(film);
+ if(film&&film.tagName==='VIDEO'&&!motion.matches)smoothPlay(film);
  // Página mais estática: só o filme anda; o hover apenas destaca o item escolhido.
  stage.querySelectorAll('.work-item').forEach(link=>{
   link.addEventListener('pointerenter',e=>{
