@@ -17,10 +17,10 @@ const work=[
 const groups=['Projeto','Projeto','Visualização Arquitetônica','Visualização Arquitetônica','Visualização Arquitetônica','Visualização Arquitetônica','Visualização Arquitetônica','Modelagem','Visualização Arquitetônica','Modelagem','Visualização Arquitetônica','Visualização Arquitetônica','Marketing Imobiliário','Marketing Imobiliário'];
 const number=i=>String(i+1).padStart(2,'0');
 const chapters=[
- ['projeto','Projetos','Arquitetura e interiores',['arquitetura','interiores']],
+ ['marketing','Marketing Imobiliário','Books e sites',['books','sites']],
  ['archviz','Visualização Arquitetônica','Imagens, filmes e plantas',['externas','internas','plantas','filmes','master-plan','estandes','fotomontagem']],
- ['modelagem','Modelagem','Edifícios e objetos',['modelagem-arquitetura','assets']],
- ['marketing','Marketing Imobiliário','Books e sites',['books','sites']]
+ ['projeto','Projetos','Arquitetura e interiores',['arquitetura','interiores']],
+ ['modelagem','Modelagem','Edifícios e objetos',['modelagem-arquitetura','assets']]
 ];
 const index=()=>'<div class="montage">'+chapters.map(([id,title,label])=>'<a class="tile '+id+'" href="#'+id+'">'+photo(covers[id])+'<span class="tile-title"><small>'+label+'</small><strong>'+title+'</strong></span><span class="tile-arrow" aria-hidden="true">↗</span></a>').join('')+'</div>';
 const links=ids=>'<div class="stories">'+ids.map((id,i)=>{const [,title,,copy]=work.find(row=>row[0]===id);return '<article class="story"><a class="story-image" href="#'+id+'">'+(selections[id]?photo(selections[id][0]):'')+'<span aria-hidden="true">↗</span></a><div><small>'+number(i)+' / '+(id==='filmes'?'Movimento':'Portfólio')+'</small><h2><a href="#'+id+'">'+title+'</a></h2>'+(copy?'<p>'+copy+'</p>':'')+'</div></article>'}).join('')+'</div>';
