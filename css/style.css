@@ -565,3 +565,12 @@ footer{flex-wrap:wrap}
  .film-gallery.one-h{grid-template-columns:1fr repeat(var(--v,1),minmax(0,.316fr));align-items:stretch}
  .film-gallery.one-h .portfolio-film.is-vertical{grid-row:1}
 }
+/* Números na Home (15+ anos, 40 mil m²+) */
+.landing-stats{display:flex;flex-wrap:wrap;gap:14px clamp(32px,4.5vw,64px);max-width:560px;margin-top:clamp(30px,5vh,48px);padding-top:20px;border-top:1px solid #f8f7f338;animation:landing-rise .82s cubic-bezier(.18,.75,.2,1) .45s backwards}
+.landing-stats p{margin:0}
+.landing-stats strong{display:block;color:#e8c396;font-size:clamp(30px,3.3vw,48px);font-weight:700;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.landing-stats em{font-style:normal;font-weight:500;margin-left:2px}
+.landing-stats span{display:block;margin-top:9px;color:#eee8dd;font-size:clamp(10px,.9vw,12px);font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.landing-stats{animation:none}}
+@media(min-width:900px){.landing-stats{display:inline-flex;vertical-align:middle;margin:0 0 0 clamp(36px,4vw,60px);padding:0 0 0 clamp(36px,4vw,60px);border-top:0;border-left:1px solid #f8f7f338;max-width:none}}
+@media(min-width:421px){body.home .landing h1{font-size:clamp(56px,min(10vw,15vh),154px)}}
