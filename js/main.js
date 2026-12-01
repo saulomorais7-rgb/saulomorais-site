@@ -580,7 +580,9 @@ function initWorkIndex(){
 function landingFilm(){
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  return '<div class="landing-reel" aria-hidden="true">'+
-   '<div class="reel-clip is-on"><video class="reel-video" muted loop playsinline preload="auto" poster="'+photos['film-22']+'"><source src="media/filme-22.mp4" type="video/mp4"></video></div>'+
+   '<div class="reel-clip is-on"><video class="reel-video" muted playsinline preload="auto" poster="'+photos['film-22']+'"><source src="media/filme-22.mp4" type="video/mp4"></video></div>'+
+   // Depois da cabana entra o filme vertical do Charlotte (inteiro à direita, sobre a fachada desfocada); ao terminar, volta para a cabana.
+   '<div class="reel-clip reel-tall"><img class="reel-blur" src="charlotte/img/fachada.jpg" alt="" decoding="async"><video class="reel-video" muted playsinline preload="metadata" poster="charlotte/img/fachada.jpg"><source src="media/charlotte-filme.mp4" type="video/mp4"></video></div>'+
    // Para alternar com outro filme, acrescente aqui outro bloco reel-clip (ex.: Porto Real = media/filme-07.mp4, classe reel-tall).
 
   '</div><div class="landing-shade" aria-hidden="true"></div>'+
