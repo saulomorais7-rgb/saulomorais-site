@@ -28,7 +28,6 @@ const photos={"0":"img/acervo/0.jpg","1":"img/acervo/1.jpg","2":"img/acervo/2.jp
 const selections={"externas":[12,33,9,16,0,4,7,19,24,35,"wix-49","wix-55","wix-56","wix-67"],"internas":[2,28,6,61,11,13,65,18,71,20,"wix-63","wix-69","wix-70","wix-76"],"fotomontagem":[3],"plantas":[75,72,90,"wix-83","wix-87"],"master-plan":[77,81,88,"wix-85"],"estandes":[73,74],"modelagem-arquitetura":["mod1","mod2","mod3","mod4"],"assets":["Orion","Calder","Lelong"]};
 const films=[{"poster":"film-22","src":"media/filme-22.mp4"},
  {"src":"media/wix/2026-10-29_c0_e036932d.mp4","vertical":true},
- {"src":"media/wix/2026-03-13_freepik-1280x720-24fps-71188_b3714471.mp4"},
  {"src":"media/charlotte-filme.mp4","poster":"charlotte/img/rooftop-vertical.jpg","vertical":true}];
 const covers={"projeto":1,"archviz":"w3","modelagem":21,"marketing":"site0"};
 // Books de vendas: cada página vira uma imagem (abre em tela cheia) e o PDF completo fica para baixar/abrir.
@@ -124,7 +123,7 @@ function filmGallery(title){
   '<video class="portfolio-film'+(films[index].vertical?' is-vertical" style="--c:'+(films.slice(0,index).filter(f=>f.vertical).length+2):'')+'" controls playsinline preload="'+(poster?'none':'metadata')+'"'+(poster?' poster="'+(photos[poster]||poster)+'"':'')+' aria-label="'+localized(title)+' '+(index+1)+'">'+
   '<source src="'+src+'" type="video/mp4"></video>'
  );
- return '<div class="film-gallery" style="--v:'+films.filter(f=>f.vertical).length+'">'+players.join('')+'</div>';
+ return '<div class="film-gallery'+(films.filter(f=>!f.vertical).length===1?' one-h':'')+'" style="--v:'+films.filter(f=>f.vertical).length+'">'+players.join('')+'</div>';
 }
 // Capa escolhida por ele para o cartão (sem mudar a ordem da galeria)
 const cardCovers={externas:'w14',internas:'w29',books:'book0-1',sites:'site0'};

@@ -558,3 +558,8 @@ footer{flex-wrap:wrap}
 .work-sub,.work-item:is(:hover,:focus-visible) .work-sub{letter-spacing:.18em;transition:opacity .3s}
 .work-arrow{transition:background .3s,color .3s,border-color .3s}
 .work-item:is(:hover,:focus-visible) .work-arrow{transform:none}
+/* Filmes: com um só filme horizontal, todos na mesma linha e na mesma altura (16:9 + verticais 9:16) */
+@media(min-width:1001px){
+ .film-gallery.one-h{grid-template-columns:1fr repeat(var(--v,1),minmax(0,.316fr));align-items:stretch}
+ .film-gallery.one-h .portfolio-film.is-vertical{grid-row:1}
+}
