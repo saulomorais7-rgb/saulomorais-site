@@ -582,7 +582,7 @@ function landingFilm(){
  return '<div class="landing-reel" aria-hidden="true">'+
    '<div class="reel-clip is-on"><video class="reel-video" muted playsinline preload="auto" poster="'+photos['film-22']+'"><source src="media/filme-22.mp4" type="video/mp4"></video></div>'+
    // Depois da cabana entra o filme vertical do Charlotte (inteiro à direita, sobre a fachada desfocada); ao terminar, volta para a cabana.
-   '<div class="reel-clip reel-tall"><img class="reel-blur" src="charlotte/img/fachada.jpg" alt="" decoding="async"><video class="reel-video" muted playsinline preload="metadata" poster="charlotte/img/fachada.jpg"><source src="media/charlotte-filme.mp4" type="video/mp4"></video></div>'+
+   '<div class="reel-clip reel-tall" data-max="14"><img class="reel-blur" src="charlotte/img/fachada.jpg" alt="" decoding="async"><video class="reel-video" muted playsinline preload="metadata" poster="charlotte/img/fachada.jpg"><source src="media/charlotte-filme.mp4" type="video/mp4"></video></div>'+
    // Para alternar com outro filme, acrescente aqui outro bloco reel-clip (ex.: Porto Real = media/filme-07.mp4, classe reel-tall).
 
   '</div><div class="landing-shade" aria-hidden="true"></div>'+
@@ -607,7 +607,13 @@ function initReel(autoplay){
   state.active=next;
   if(state.playing)play();
  }
- clips.forEach((clip,index)=>clip.querySelector('.reel-video').addEventListener('ended',()=>{if(index===state.active)advance()}));
+ clips.forEach((clip,index)=>{
+  const video=clip.querySelector('.reel-video');
+  video.addEventListener('ended',()=>{if(index===state.active)advance()});
+  // data-max: mostra só o começo do filme (em segundos) e passa para o próximo
+  const max=Number(clip.dataset.max||0);
+  if(max)video.addEventListener('timeupdate',()=>{if(index===state.active&&video.currentTime>=max){video.pause();advance()}});
+ });
  state.play=play;
  state.pause=()=>{current().pause();state.playing=false};
  if(autoplay)play();
