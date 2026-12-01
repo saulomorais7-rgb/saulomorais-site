@@ -603,10 +603,13 @@ function initReel(autoplay){
   if(reelState!==state)return;
   const next=(state.active+1)%clips.length;
   const video=clips[next].querySelector('.reel-video');
-  video.currentTime=0;
+  if(video.currentTime>0.05)video.currentTime=0;
+  const prev=clips[state.active].querySelector('.reel-video');
   clips[next].classList.add('is-on');
   clips[state.active].classList.remove('is-on');
   state.active=next;
+  // rebobina o clipe que saiu depois do fade, para ele voltar já no início no próximo loop
+  setTimeout(()=>{if(prev!==current()){prev.pause();prev.currentTime=0}},1600);
   if(state.playing)play();
  }
  clips.forEach((clip,index)=>{
