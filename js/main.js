@@ -227,7 +227,7 @@ function renderAbout(){
   '<a href="https://br.linkedin.com/in/saulomoraisarquiteto" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></section>';
 }
 // Dados de contato: preencha aqui. Campo vazio = o cartão não aparece.
-const CONTACT={whatsapp:'(35) 99908-8020',phone:'',email:'smorais@saulomorais.com',city:'Rua Capitão Afonso Junqueira, Centro, Poços de Caldas, Minas Gerais',linkedin:'',instagram:'',web3key:'3d03a926-b694-4559-abfd-80771b773b19',form:'saulomorais7@gmail.com'};
+const CONTACT={whatsapp:'(35) 99908-8020',phone:'',email:'info@saulomorais.com',city:'Rua Capitão Afonso Junqueira, Centro, Poços de Caldas, Minas Gerais',linkedin:'',instagram:'',web3key:'3d03a926-b694-4559-abfd-80771b773b19',form:'saulomorais7@gmail.com'};
 // web3key: chave pública do Web3Forms (conta smorais@saulomorais.com, 30/11/2026) — tem prioridade. form: FormSubmit (reserva, lento).
 const contactText={
  pt:{title:'Contato',intro:'Conte um pouco sobre o seu projeto: tipo de projeto, de imagem ou serviço, prazo e onde fica. A resposta costuma sair no mesmo dia útil.',
