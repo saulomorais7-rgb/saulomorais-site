@@ -525,7 +525,28 @@ footer{flex-wrap:wrap}
 .book-pages .gallery-photo:first-child{grid-column:1 / -1}
 .book-pages .gallery-photo:hover{transform:translateY(-3px);filter:brightness(1.04)}
 @media(max-width:760px){.book-pages{grid-template-columns:1fr}}
+/* Sites: prévia em moldura de navegador */
+.site-card{margin:34px 0 10px}
+.site-preview{display:block;overflow:hidden;border-radius:12px;background:#1d1c1a;box-shadow:0 18px 50px #0008;margin-bottom:22px;text-decoration:none;transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+.site-preview:hover,.site-preview:focus-visible{transform:translateY(-4px)}
+.site-preview:focus-visible{outline:3px solid #d9b384;outline-offset:4px}
+.site-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#2a2926;color:#bdb6ab;font-size:13px;letter-spacing:.02em}
+.site-bar i{width:11px;height:11px;border-radius:50%;background:#55524c}
+.site-bar span{margin-left:14px;padding:4px 14px;border-radius:20px;background:#1a1917;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* Títulos de Trabalhos com mais de uma palavra (ex.: Marketing Imobiliário): espaço entre as palavras */
 .ltr-word{display:inline-flex;white-space:nowrap;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
 .work-word{column-gap:.26em}
+
+/* Trabalhos mais calmo: só o filme se move; sem pontos, sem desfoque e sem letras que viram */
+.work-dots{display:none}
+.work-film,.work-index.has-hover .work-film{filter:brightness(.42) saturate(.9);transform:none;transition:none}
+.work-item{transition:opacity .3s}
+.work-item.is-dim{opacity:.4;filter:none}
+.ltr,.work-item:is(:hover,:focus-visible) .ltr{transform:none;transition:color .3s}
+.ltr::after{content:none}
+.work-item:is(:hover,:focus-visible) .ltr{color:#e8c396}
+.work-sub,.work-item:is(:hover,:focus-visible) .work-sub{letter-spacing:.18em;transition:opacity .3s}
+.work-arrow{transition:background .3s,color .3s,border-color .3s}
+.work-item:is(:hover,:focus-visible) .work-arrow{transform:none}
