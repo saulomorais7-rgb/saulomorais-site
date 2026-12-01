@@ -205,18 +205,18 @@ function renderServices(){
 }
 const aboutText = {
  pt: ['Sobre', [
-  'Arquiteto e urbanista com 15 anos de experiência em arquitetura, construtoras, empresas de engenharia e visualização 3D.',
-  'Estudei na PUC Minas. Minha trajetória profissional inclui experiência nacional e internacional em empresas de engenharia, arquitetura e estúdios de archviz. Ao longo desse percurso, trabalhei com projeto arquitetônico, interiores, design 3D e gestão de projetos.',
+  'Arquiteto e urbanista com 15 anos de experiência em empresas de engenharia, escritórios de arquitetura, construtoras e visualização 3D.',
+  'Formado pela PUC Minas, construí minha trajetória transitando entre essas áreas, no Brasil e no exterior. Essa vivência me deu uma visão ampla de todo o processo, da concepção à obra, e me permite integrar as diferentes disciplinas para que conversem entre si e resultem nas melhores soluções para cada projeto.',
   'Desenvolvo projetos de arquitetura e interiores e produzo perspectivas, plantas humanizadas, filmes e modelos 3D. Trabalho da escala do mobiliário à de conjuntos urbanos, adaptando a representação à etapa do projeto e a quem vai usá-la.'
  ]],
  en: ['About', [
-  'Architect and urban planner with 15 years of experience in architecture, construction companies, engineering firms and 3D visualization.',
-  'I studied at PUC Minas. My professional background includes national and international experience at engineering and architecture firms and archviz studios, across architectural design, interiors, 3D design and project management.',
+  'Architect and urban planner with 15 years of experience at engineering firms, architecture practices, construction companies and in 3D visualization.',
+  'A PUC Minas graduate, I built my career moving across these fields, in Brazil and abroad. This experience gave me a broad view of the whole process, from concept to construction, and lets me integrate the different disciplines so they work together and lead to the best solution for each project.',
   'I design buildings and interiors and produce renderings, furnished floor plans, films and 3D models. My work ranges from furniture to urban developments, with the presentation tailored to the design stage and its audience.'
  ]],
  es: ['Sobre mí', [
-  'Arquitecto y urbanista con 15 años de experiencia en arquitectura, constructoras, empresas de ingeniería y visualización 3D.',
-  'Estudié en la PUC Minas. Mi trayectoria incluye experiencia nacional e internacional en empresas de ingeniería y arquitectura y en estudios de archviz, en áreas como diseño arquitectónico, interiores, diseño 3D y gestión de proyectos.',
+  'Arquitecto y urbanista con 15 años de experiencia en empresas de ingeniería, estudios de arquitectura, constructoras y visualización 3D.',
+  'Graduado en la PUC Minas, construí mi trayectoria transitando entre estas áreas, en Brasil y en el exterior. Esta experiencia me dio una visión amplia de todo el proceso, de la concepción a la obra, y me permite integrar las distintas disciplinas para que dialoguen entre sí y lleven a las mejores soluciones para cada proyecto.',
   'Desarrollo proyectos de arquitectura e interiores y produzco perspectivas, plantas amuebladas, películas y modelos 3D. Trabajo desde la escala del mobiliario hasta la de los conjuntos urbanos, adaptando la representación a cada etapa y a su público.'
  ]]
 };
