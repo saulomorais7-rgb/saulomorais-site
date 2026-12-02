@@ -140,7 +140,7 @@ function archvizCards(ids){
  }).join('')+'</div>';
 }
 const floatingShapes='<div class="floating-shapes" aria-hidden="true"><span class="floating-loop"></span><span class="floating-orb"></span><span class="floating-spark">✦</span></div>';
-const wrap=(tag,title,body)=>'<section class="wrap"><div class="tag">'+tag+'</div><h1>'+title+'</h1>'+body+'</section>';
+const wrap=(tag,title,body)=>'<section class="wrap"><h1>'+title+'</h1>'+body+'</section>';
 
 const serviceEntries = [
  ['M3 21V9l9-6 9 6v12H3Zm6 0v-7h6v7',
