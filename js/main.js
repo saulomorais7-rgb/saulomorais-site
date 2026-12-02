@@ -28,10 +28,12 @@ const photos={"0":"img/acervo/0.jpg","1":"img/acervo/1.jpg","2":"img/acervo/2.jp
 const selections={"externas":[12,33,9,16,0,4,7,19,24,35,"wix-49","wix-55","wix-56","wix-67"],"internas":[2,28,6,61,11,13,65,18,71,20,"wix-63","wix-69","wix-70","wix-76"],"fotomontagem":[3],"plantas":[75,72,90,"wix-83","wix-87"],"master-plan":[77,81,88,"wix-85"],"estandes":[73,74],"modelagem-arquitetura":["mod1","mod2","mod3","mod4"],"assets":["Orion","Calder","Lelong"]};
 const films=[{"poster":"film-22","src":"media/filme-22.mp4"},
  {"src":"media/wix/2026-10-29_c0_e036932d.mp4","vertical":true},
- {"src":"media/charlotte-filme.mp4","poster":"charlotte/img/rooftop-vertical.jpg","vertical":true}];
+ {"src":"media/charlotte-filme.mp4","poster":"charlotte/img/rooftop-vertical.jpg","vertical":true},
+ {"src":"urbanplaza/media/urban-plaza-filme.mp4","poster":"urbanplaza/img/piscina-vertical.jpg","vertical":true}];
 const covers={"projeto":1,"archviz":"w3","modelagem":21,"marketing":"site0"};
 // Books de vendas: cada página vira uma imagem (abre em tela cheia) e o PDF completo fica para baixar/abrir.
-const books=[{title:'Charlotte',subtitle:'Residencial · Poços de Caldas · EVA Construtora e Incorporadora',dir:'img/books/charlotte/',pages:16,pdf:'media/books/charlotte-book-de-vendas.pdf'}];
+const books=[{title:'Charlotte',subtitle:'Residencial · Poços de Caldas · EVA Construtora e Incorporadora',dir:'img/books/charlotte/',pages:16,pdf:'media/books/charlotte-book-de-vendas.pdf'},
+ {title:'Urban Plaza',subtitle:'Residencial · Projeto arquitetônico Saulo Morais',dir:'img/books/urbanplaza/',pages:11,pdf:'media/books/urbanplaza-book-de-vendas.pdf'}];
 books.forEach((book,b)=>{for(let p=1;p<=book.pages;p++)photos['book'+b+'-'+p]=book.dir+'p'+String(p).padStart(2,'0')+'.jpg'});
 function bookGallery(){
  return books.map((book,b)=>'<article class="book">'+
@@ -41,7 +43,8 @@ function bookGallery(){
   '</article>').join('');
 }
 // Sites de empreendimentos: prévia em moldura de navegador; o clique abre o site.
-const sites=[{title:'Charlotte',subtitle:'Residencial · Poços de Caldas · EVA Construtora e Incorporadora',url:'charlotte/',label:'saulomorais.com/charlotte',image:'img/sites/charlotte.jpg'}];
+const sites=[{title:'Charlotte',subtitle:'Residencial · Poços de Caldas · EVA Construtora e Incorporadora',url:'charlotte/',label:'saulomorais.com/charlotte',image:'img/sites/charlotte.jpg'},
+ {title:'Urban Plaza',subtitle:'Residencial · Projeto arquitetônico Saulo Morais',url:'urbanplaza/',label:'saulomorais.com/urbanplaza',image:'img/sites/urbanplaza.jpg'}];
 sites.forEach((site,s)=>{photos['site'+s]=site.image});
 function siteGallery(){
  // Cada site é um cartão: prévia pequena em moldura de navegador; o cartão inteiro abre o site.
