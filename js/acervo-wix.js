@@ -138,7 +138,7 @@ window.WIX_ACERVO = {
   "w144": ["externas", "img/wix/2018-01-05_19250422-1562806200416922-28377747405166_8d40472e.jpg"],
   "w145": ["externas", "img/wix/2017-09-29_final-fundo-noite-3000px_fed56902.jpg"],
   "w146": ["externas", "img/wix/2017-09-29_final-frente-dia-3000px-b_23c699da.jpg"],
-  "w147": ["plantas", "img/wix/2017-07-04_planta_40e85874.jpg"],
+  "w147": ["_fora", "img/wix/2017-07-04_planta_40e85874.jpg"],
   "w148": ["plantas", "img/wix/2017-07-04_ap5_a5221066.jpg"],
   "w149": ["plantas", "img/wix/2017-07-04_ap4_760efe2a.jpg"],
   "w150": ["plantas", "img/wix/2017-07-04_ap3_43c53e57.jpg"],
