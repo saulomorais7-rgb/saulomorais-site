@@ -219,8 +219,8 @@ dd{color:var(--ink);font-weight:400}
 /* responsivo */
 @media (max-width:1180px){
   .menu-toggle{display:block}
-  .menu{position:fixed;inset:0;background:rgba(24,34,30,.98);flex-direction:column;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:0 0 auto;height:100vh;height:100dvh;visibility:hidden;background:rgba(24,34,30,.98);flex-direction:column;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
+  .menu.open{transform:none;visibility:visible}
   .menu a{font-size:16px}
   .menu-toggle{z-index:60}
 }
@@ -280,3 +280,10 @@ html{scroll-padding-top:56px}
 .hero-address{color:var(--ivory);text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .hero picture{position:absolute;inset:0}
 @media (min-width:961px){.hero{display:block}.hero-content{margin:0 auto}}
+
+/* plantas em pé (térreo e superior) */
+.plan-tall{grid-template-columns:minmax(340px,calc(86vh*.566)) minmax(0,1fr);max-width:1000px;margin:0 auto;gap:clamp(28px,6vw,90px);align-items:center}
+.plan-tall .plan-image{width:100%}
+.plan-tall .plan-image img{height:auto;display:block}
+.plan-tall h3{font-size:clamp(28px,3vw,40px)}
+@media (max-width:960px){.plan-tall{grid-template-columns:1fr;justify-items:center}.plan-tall .plan-image{width:min(100%,440px);min-width:0}.plan-tall .plan-info{width:100%}}

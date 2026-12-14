@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vale das Rosas · Aplicativo</title>
-<meta name="description" content="Aplicativo do Vale das Rosas: ambientes, filme, favoritos e agendamento de visita.">
+<meta name="description" content="Aplicativo do Vale das Rosas: ambientes, plantas, filme, favoritos e agendamento de visita.">
 <link rel="canonical" href="https://saulomorais.com/valedasrosas/app/">
 <meta name="theme-color" content="#1f2b26">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -27,28 +27,24 @@
     <div class="capa">
       <img src="../img/fachada-vertical.jpg" alt="Casa do Vale das Rosas" width="768" height="1376">
       <video muted loop playsinline preload="none" data-src="../media/capa.mp4" aria-hidden="true"></video>
-      <div class="capa-texto">
-        <img src="../img/rosa.svg" alt="" width="58" height="58">
-        <h1>Vale das Rosas</h1>
-        <p>O primeiro lar de vocês.</p>
-      </div>
+      <div class="capa-texto"><img src="../img/rosa.svg" alt="" width="58" height="58"><h1>Vale das Rosas</h1><p>O primeiro lar de vocês.</p></div>
     </div>
     <div class="bloco">
       <div class="instalar" id="instalar" hidden><img src="icons/icone-192.png" alt="" width="46" height="46"><div><strong>Instale no celular</strong><span id="instalar-texto">Abre em tela cheia, mesmo sem internet.</span></div><button class="botao mini" id="instalar-botao" type="button">Instalar</button></div>
       <div class="cab"><h2>Por dentro</h2><a href="#ambientes">Ver todos</a></div>
       <div class="trilho" id="trilho"></div>
+      <div class="cab"><h2>Plantas</h2></div>
+      <div class="plantas" id="plantas"></div>
       <a class="cartao-visita" href="#visita"><img src="../img/rua-noite.jpg" alt="" width="1376" height="768" loading="lazy"><span><strong>Vamos visitar?</strong><small>Escolham o dia e o período</small></span></a>
       <div class="cab"><h2>Por que aqui</h2></div>
-      <ul class="lista">
-        <li><svg><use href="#i-escudo"/></svg><div><strong>Condomínio fechado</strong><span>Liberdade de casa, com tranquilidade.</span></div></li>
-        <li><svg><use href="#i-casa"/></svg><div><strong>Casa de dois pavimentos</strong><span>Com garagem coberta e jardim.</span></div></li>
-        <li><svg><use href="#i-folha"/></svg><div><strong>Poços de Caldas</strong><span>Clima ameno, verde e qualidade de vida.</span></div></li>
-      </ul>
+      <ul class="lista"><li><svg><use href="#i-escudo"/></svg><div><strong>Condomínio fechado</strong><span>Liberdade de casa, com tranquilidade.</span></div></li>
+        <li><svg><use href="#i-casa"/></svg><div><strong>Três quartos, sendo uma suíte</strong><span>Dois pavimentos, garagem coberta e jardim.</span></div></li>
+        <li><svg><use href="#i-folha"/></svg><div><strong>Poços de Caldas</strong><span>Clima ameno, verde e qualidade de vida.</span></div></li></ul>
     </div>
   </section>
 
   <section class="tela" id="ambientes" aria-label="Ambientes" hidden>
-    <header class="topo"><h1>Ambientes</h1><div class="filtro" role="group" aria-label="Filtrar ambientes"><button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="favoritos" aria-pressed="false">Nossos favoritos <b id="conta">0</b></button></div></header>
+    <header class="topo"><h1>Ambientes</h1><div class="filtro" role="group" aria-label="Filtrar ambientes"><button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="plantas" aria-pressed="false">Plantas</button><button type="button" data-filtro="favoritos" aria-pressed="false">Favoritos <b id="conta">0</b></button></div></header>
     <div class="grade" id="grade"></div>
     <div class="vazio" id="vazio" hidden><svg><use href="#i-coracao"/></svg><p>Toquem no coração dos ambientes que vocês mais gostaram. Eles ficam guardados aqui.</p></div>
   </section>
@@ -74,13 +70,13 @@
     <header class="topo"><h1>Mais</h1></header>
     <nav class="menu" aria-label="Mais opções">
       <a href="../media/vale-das-rosas-book-de-vendas.pdf" target="_blank" rel="noopener"><svg><use href="#i-livro"/></svg>Book completo (PDF)</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Po%C3%A7os+de+Caldas+-+MG" target="_blank" rel="noopener"><svg><use href="#i-mapa"/></svg>Poços de Caldas no mapa</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Po%C3%A7os%20de%20Caldas%20-%20MG" target="_blank" rel="noopener"><svg><use href="#i-mapa"/></svg>Poços de Caldas no mapa</a>
       <a id="whats" href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Falar pelo WhatsApp</a>
       <button type="button" id="compartilhar"><svg><use href="#i-enviar"/></svg><span>Compartilhar com alguém</span></button>
       <a href="../" target="_blank" rel="noopener"><svg><use href="#i-globo"/></svg>Abrir o site</a>
     </nav>
-    <div class="ficha"><h2>O empreendimento</h2><dl><dt>Cidade</dt><dd>Poços de Caldas, Minas Gerais</dd><dt>Tipo</dt><dd>Casas de dois pavimentos em condomínio fechado</dd><dt>Convivência</dt><dd>Espaço gourmet com churrasqueira</dd><dt>Projeto</dt><dd>Projeção Engenharia</dd><dt>Imagens e aplicativo</dt><dd><a href="https://saulomorais.com/" target="_blank" rel="noopener">Saulo Morais Arquiteto</a></dd></dl></div>
-    <p class="legal">Material preliminar e promocional. Imagens ilustrativas, sujeitas a alteração. Móveis, objetos e paisagismo são sugestões e não fazem parte do contrato. O empreendimento somente será comercializado após o registro exigido em lei.</p>
+    <div class="ficha"><h2>O empreendimento</h2><dl><dt>Cidade</dt><dd>Poços de Caldas, Minas Gerais</dd><dt>Tipo</dt><dd>Casas de dois pavimentos em condomínio fechado</dd><dt>Planta ilustrativa</dt><dd>Três quartos, sendo uma suíte, home office e lavabo</dd><dt>Convivência</dt><dd>Espaço gourmet com churrasqueira</dd><dt>Projeto</dt><dd>Projeção Engenharia</dd><dt>Imagens e aplicativo</dt><dd><a href="https://saulomorais.com/" target="_blank" rel="noopener">Saulo Morais Arquiteto</a></dd></dl></div>
+    <p class="legal">Material preliminar e promocional. Imagens e plantas ilustrativas, sujeitas a alteração. Móveis, objetos e paisagismo são sugestões e não fazem parte do contrato. O empreendimento somente será comercializado após o registro exigido em lei.</p>
   </section>
 </main>
 
@@ -114,7 +110,10 @@
 <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6.500h14V13"/></symbol>
 <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17-3-3-3-14 0-17Z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h6m4 0h6M12 4v5m0 6v5"/></symbol>
+<symbol id="i-onda" viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol>
+<symbol id="i-predio" viewBox="0 0 24 24"><path d="M6 20V4h12v16M3.500 20h17M10 8h.01M14 8h.01M10 12h.01M14 12h.01M10.500 20v-4h3v4"/></symbol>
 </defs></svg>
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

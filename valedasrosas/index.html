@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
   <a class="brand" href="#inicio" aria-label="Vale das Rosas, início"><img src="img/rosa.svg" alt="" width="34" height="34"><span class="brand-name">Vale das Rosas</span></a>
   <nav class="menu" id="menu" aria-label="Menu principal">
     <a href="#casa">A casa</a>
+    <a href="#plantas">Plantas</a>
     <a href="#condominio">Condomínio</a>
     <a href="#cidade">A cidade</a>
     <a href="#filme">Filme</a>
@@ -86,6 +87,20 @@
   </div>
 </section>
 
+<section class="section plans" id="plantas">
+  <div class="section-head reveal"><div><p class="kicker">Plantas</p><span class="rule"></span><h2 class="title">Espaço para hoje e para os planos de amanhã.</h2></div>
+    <div class="tabs" role="tablist" aria-label="Pavimentos"><button type="button" role="tab" aria-selected="true" aria-controls="planta-terreo" id="tab-t">Térreo</button><button type="button" role="tab" aria-selected="false" aria-controls="planta-superior" id="tab-s" tabindex="-1">Superior</button></div></div>
+  <div class="plan plan-tall" id="planta-terreo" role="tabpanel" aria-labelledby="tab-t">
+    <div class="plan-image"><img class="zoomable" src="img/planta-terreo.jpg" alt="Planta humanizada do térreo, com living, jantar, cozinha, lavabo, serviço e garagem" width="1100" height="1944" loading="lazy"><span class="pin" style="left:69.5%;top:44%">1</span><span class="pin" style="left:11%;top:45%">2</span><span class="pin" style="left:58%;top:19%">3</span><span class="pin" style="left:17.5%;top:29.5%">4</span><span class="pin" style="left:38%;top:23%">5</span><span class="pin" style="left:19.5%;top:15%">6</span><span class="pin" style="left:49%;top:85%">7</span><span class="pin" style="left:80%;top:85%">8</span><span class="pin" style="left:65%;top:7%">9</span></div>
+    <div class="plan-info"><h3>Pavimento térreo</h3><p class="plan-sub">Tudo integrado</p><p>Living e jantar se abrem em um só ambiente, e a cozinha fica logo ao lado, com vista para o jardim.</p><ol class="legend"><li>Living</li><li>Jantar</li><li>Cozinha com bancada</li><li>Lavabo</li><li>Área de serviço</li><li>Despensa</li><li>Garagem coberta</li><li>Jardim da frente</li><li>Jardim dos fundos</li></ol></div>
+  </div>
+  <div class="plan plan-tall" id="planta-superior" role="tabpanel" aria-labelledby="tab-s" hidden>
+    <div class="plan-image"><img class="zoomable" src="img/planta-superior.jpg" alt="Planta humanizada do pavimento superior, com suíte, dois quartos e home office" width="1100" height="1944" loading="lazy"><span class="pin" style="left:84%;top:50%">1</span><span class="pin" style="left:86.5%;top:36%">2</span><span class="pin" style="left:17%;top:47%">3</span><span class="pin" style="left:67%;top:23%">4</span><span class="pin" style="left:21%;top:18%">5</span><span class="pin" style="left:46%;top:22%">6</span><span class="pin" style="left:40%;top:31%">7</span></div>
+    <div class="plan-info"><h3>Pavimento superior</h3><p class="plan-sub">3 quartos, sendo 1 suíte</p><p>A suíte de vocês, dois quartos para quem ainda vai chegar e um cantinho para trabalhar em casa.</p><ol class="legend"><li>Suíte</li><li>Banho da suíte</li><li>Quarto 1</li><li>Quarto 2</li><li>Home office</li><li>Banho social</li><li>Circulação</li></ol></div>
+  </div>
+  <p class="note">Plantas humanizadas ilustrativas e preliminares. Móveis, objetos e acabamentos são sugestões de decoração e não fazem parte do contrato. Ambientes e medidas sujeitos a alteração.</p>
+</section>
+
 <section class="section dark safe" id="condominio">
   <figure class="wide-photo"><img class="zoomable" src="img/rua-noite.jpg" alt="Rua do condomínio ao anoitecer, com as casas iluminadas" width="1376" height="768" loading="lazy"></figure>
   <div class="split">
@@ -129,7 +144,7 @@
     <div class="reveal">
       <p class="kicker">Aplicativo</p><span class="rule"></span>
       <h2 class="title">O Vale das Rosas no celular de vocês.</h2>
-      <p>Ambientes em tela cheia, favoritos, filme, book e agendamento de visita. É grátis e instala direto pelo navegador, sem loja de aplicativos.</p>
+      <p>Ambientes em tela cheia, plantas, favoritos, filme, book e agendamento de visita. É grátis e instala direto pelo navegador, sem loja de aplicativos.</p>
       <ul class="steps"><li><b>Android:</b> abra o aplicativo e toque em <b>Instalar</b>.</li><li><b>iPhone:</b> abra no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</li></ul>
       <div class="actions"><a class="btn btn-gold" href="app/">Abrir o aplicativo</a></div>
     </div>
@@ -166,7 +181,7 @@
     <span class="divider" aria-hidden="true"></span>
     <div><p class="kicker">Imagens e apresentação</p><a href="https://saulomorais.com/" target="_blank" rel="noopener"><img src="img/logo-saulo-morais.png" alt="Saulo Morais Arquiteto" width="1200" height="760" loading="lazy"></a></div>
   </div>
-  <p class="legal">Material preliminar de caráter promocional. Imagens meramente ilustrativas, podendo apresentar diferenças em relação ao produto final. Mobiliário, objetos e paisagismo são sugestões de decoração e não fazem parte do contrato. Informações sujeitas a alteração sem aviso prévio. O empreendimento somente será comercializado após o registro exigido em lei no Cartório de Registro de Imóveis competente.</p>
+  <p class="legal">Material preliminar de caráter promocional. Imagens e plantas meramente ilustrativas, podendo apresentar diferenças em relação ao produto final. Mobiliário, objetos e paisagismo são sugestões de decoração e não fazem parte do contrato. Informações sujeitas a alteração sem aviso prévio. O empreendimento somente será comercializado após o registro exigido em lei no Cartório de Registro de Imóveis competente.</p>
   <p class="copy">© 2026 Vale das Rosas · Poços de Caldas/MG</p>
 </footer>
 
@@ -174,6 +189,6 @@
 
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada"><button class="lb-close" type="button" aria-label="Fechar">×</button><button class="lb-nav lb-prev" type="button" aria-label="Imagem anterior">←</button><img alt=""><button class="lb-nav lb-next" type="button" aria-label="Próxima imagem">→</button></dialog>
 
-<script src="js/main.js?v=1" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

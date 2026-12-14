@@ -1,8 +1,7 @@
 // Funciona sem internet: guarda a tela e as fotos. Filme e PDF só com conexão.
 // Ao mudar o aplicativo ou uma foto, subir o número da VERSAO.
-const VERSAO = 'vale-v1';
-const IMG = ['fachada', 'superior', 'sala', 'cozinha', 'suite', 'gourmet', 'entrada'].map(n => `../img/${n}-vertical.jpg`);
-const BASE = ['./', 'app.css?v=1', 'app.js?v=1', 'manifest.webmanifest', 'icons/icone-192.png', '../img/rosa.svg', '../img/rua-noite.jpg', '../img/filme-capa.jpg', ...IMG];
+const VERSAO = 'vale-v2';
+const BASE = ["./","app.css?v=2","app.js?v=2","manifest.webmanifest","icons/icone-192.png","../img/rua-noite.jpg","../img/filme-capa.jpg","../img/fachada-vertical.jpg","../img/rosa.svg","../img/sala-vertical.jpg","../img/cozinha-vertical.jpg","../img/suite-vertical.jpg","../img/gourmet-vertical.jpg","../img/entrada-vertical.jpg","../img/superior-vertical.jpg","../img/planta-terreo.jpg","../img/planta-superior.jpg"];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSAO).then(c => c.addAll(BASE)).then(() => self.skipWaiting())
