@@ -287,3 +287,18 @@ html{scroll-padding-top:56px}
 .plan-tall .plan-image img{height:auto;display:block}
 .plan-tall h3{font-size:clamp(28px,3vw,40px)}
 @media (max-width:960px){.plan-tall{grid-template-columns:1fr;justify-items:center}.plan-tall .plan-image{width:min(100%,440px);min-width:0}.plan-tall .plan-info{width:100%}}
+
+/* capa: foto com as cores originais do projeto, sem véu; o texto fica na faixa abaixo */
+.site-header{background:var(--ink);padding-top:10px;padding-bottom:10px}
+.hero{display:flex;flex-direction:column;place-items:stretch;min-height:0;height:100svh;padding-top:64px}
+.hero-foto{position:relative;flex:1;min-height:34vw;overflow:hidden}
+.hero-bg,.hero-video{object-position:50% 50%}
+.hero-bg{animation:none}
+.hero-content{flex:none;width:100%;max-width:none;margin:0;padding:22px max(var(--pad),92px) 24px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px 40px;text-align:left}
+.hero-name{display:flex;align-items:center;gap:14px;margin:0;font-size:clamp(44px,4vw,72px);white-space:nowrap;text-shadow:none}
+.hero-mark{width:54px;height:54px;margin:0;filter:none}
+.hero h1{font-size:clamp(22px,2vw,32px);margin:0 0 4px;text-shadow:none}
+.hero-address{margin:0;text-shadow:none;letter-spacing:.1em;white-space:nowrap}
+.hero-actions{flex-wrap:nowrap}.hero-actions .btn{white-space:nowrap}
+@media (max-width:1180px){.hero-content{padding-right:var(--pad)}.hero{height:auto}.hero-foto{flex:none;height:56vw}.hero-content{flex-direction:column;text-align:center;gap:16px}.hero-actions{justify-content:center}}
+@media (max-width:700px){.hero-foto{height:62svh;min-height:380px}.hero-bg,.hero-video{object-position:50% 70%}.hero-name{font-size:clamp(40px,13vw,64px);gap:8px}.hero-mark{width:42px;height:42px}.hero-address{letter-spacing:.04em}.hero-actions{flex-wrap:wrap}}
