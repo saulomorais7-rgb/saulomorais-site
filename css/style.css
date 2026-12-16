@@ -265,7 +265,6 @@ body .information-page{padding-inline:var(--page-inset)}
 .service-entry h2{font-size:clamp(17px,1.6vw,22px);line-height:1.2;margin:0 0 5px}
 .service-entry p,.about-copy p{color:#eee8dd;max-width:62ch;margin:0}.service-entry p{font-size:clamp(13px,1.05vw,15px);line-height:1.5}.about-copy p{font-size:clamp(16px,1.45vw,20px);line-height:1.65}
 .about-copy p+p{margin-top:1.2em}
-.about-copy p:first-child{font-size:clamp(19px,2.2vw,27px);line-height:1.45}
 
 header .brand{width:clamp(110px,14vw,180px);align-items:center;gap:clamp(4px,.55vw,8px)}
 header .brand-symbol{width:42%;margin-bottom:clamp(1px,.3vw,4px)}
