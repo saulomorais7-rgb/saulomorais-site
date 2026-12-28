@@ -605,7 +605,7 @@ function initWorkIndex(){
 /* ---------- Filmes no fundo da abertura (referência: Binyan)
    Só empreendimentos, sem textos, alternando cenas horizontais (tela cheia) e verticais, com fusão.
    Para mudar: ponha nome.mp4 e nome.jpg (1º quadro) em media/fundo/ e edite a lista. true = vertical. ---------- */
-const reelScenes=[['piscina'],['fachada',true],['living'],['porto-real',true],['suite'],['torre',true],['vale-das-rosas',true]];
+const reelScenes=[['rs-living'],['fachada',true],['rs-cozinha'],['porto-real',true],['rs-piscina'],['living'],['torre',true],['rs-suite'],['vale-das-rosas',true],['rs-gourmet'],['suite'],['rs-academia']];
 function landingFilm(){
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  return '<div class="landing-reel" aria-hidden="true">'+
