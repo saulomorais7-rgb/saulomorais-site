@@ -25,7 +25,7 @@ const chapters=[
 ];
 const index=()=>'<div class="montage">'+chapters.map(([id,title,label])=>'<a class="tile '+id+'" href="#'+id+'">'+photo(covers[id])+'<span class="tile-title"><small>'+label+'</small><strong>'+title+'</strong></span><span class="tile-arrow" aria-hidden="true">↗</span></a>').join('')+'</div>';
 const links=ids=>'<div class="stories">'+ids.map((id,i)=>{const [,title,,copy]=work.find(row=>row[0]===id);return '<article class="story"><a class="story-image" href="#'+id+'">'+(selections[id]?photo(selections[id][0]):'')+'<span aria-hidden="true">↗</span></a><div><small>'+number(i)+' / '+(id==='filmes'?'Movimento':'Portfólio')+'</small><h2><a href="#'+id+'">'+title+'</a></h2>'+(copy?'<p>'+copy+'</p>':'')+'</div></article>'}).join('')+'</div>';
-const photos={"0":"img/acervo/0.jpg","1":"img/acervo/1.jpg","2":"img/acervo/2.jpg","3":"img/acervo/3.jpg","4":"img/acervo/4.jpg","6":"img/acervo/6.jpg","7":"img/acervo/7.jpg","8":"img/acervo/8.jpg","9":"img/acervo/9.jpg","11":"img/acervo/11.jpg","12":"img/acervo/12.jpg","13":"img/acervo/13.jpg","16":"img/acervo/16.jpg","18":"img/acervo/18.jpg","19":"img/acervo/19.jpg","20":"img/acervo/20.jpg","21":"img/acervo/21.jpg","23":"img/acervo/23.jpg","24":"img/acervo/24.jpg","28":"img/acervo/28.jpg","33":"img/acervo/33.jpg","35":"img/acervo/35.jpg","61":"img/acervo/61.jpg","65":"img/acervo/65.jpg","71":"img/acervo/71.jpg","72":"img/acervo/72.jpg","73":"img/acervo/73.jpg","74":"img/acervo/74.jpg","75":"img/acervo/75.jpg","77":"img/acervo/77.jpg","81":"img/acervo/81.jpg","88":"img/acervo/88.jpg","90":"img/acervo/90.jpg","wix-49":"img/acervo/wix-49.jpg","wix-55":"img/acervo/wix-55.jpg","wix-56":"img/acervo/wix-56.jpg","wix-63":"img/acervo/wix-63.jpg","wix-67":"img/acervo/wix-67.jpg","wix-69":"img/acervo/wix-69.jpg","wix-70":"img/acervo/wix-70.jpg","wix-76":"img/acervo/wix-76.jpg","wix-80":"img/acervo/wix-80.jpg","wix-84":"img/acervo/wix-84.jpg","wix-85":"img/acervo/wix-85.jpg","wix-89":"img/acervo/wix-89.jpg","film-07":"img/acervo/film-07.jpg","film-22":"img/acervo/film-22.jpg","wix-87":"img/acervo/wix-87.jpg","wix-83":"img/acervo/wix-83.jpg","Orion":"img/acervo/Orion.jpg","Calder":"img/acervo/Calder.jpg","Lelong":"img/acervo/Lelong.jpg"};
+const photos={"0":"img/acervo/0.jpg","1":"img/acervo/1.jpg","2":"img/acervo/2.jpg","3":"img/acervo/3.jpg","4":"img/acervo/4.jpg","6":"img/acervo/6.jpg","7":"img/acervo/7.jpg","8":"img/acervo/8.jpg","9":"img/acervo/9.jpg","11":"img/acervo/11.jpg","12":"img/acervo/12.jpg","13":"img/acervo/13.jpg","16":"img/acervo/16.jpg","18":"img/acervo/18.jpg","19":"img/acervo/19.jpg","20":"img/acervo/20.jpg","21":"img/acervo/21.jpg","23":"img/acervo/23.jpg","24":"img/acervo/24.jpg","28":"img/acervo/28.jpg","33":"img/acervo/33.jpg","35":"img/acervo/35.jpg","61":"img/acervo/61.jpg","65":"img/acervo/65.jpg","71":"img/acervo/71.jpg","72":"img/acervo/72.jpg","73":"img/acervo/73.jpg","74":"img/acervo/74.jpg","75":"img/acervo/75.jpg","77":"img/acervo/77.jpg","81":"img/acervo/81.jpg","88":"img/acervo/88.jpg","90":"img/acervo/90.jpg","wix-49":"img/acervo/wix-49.jpg","wix-55":"img/acervo/wix-55.jpg","wix-56":"img/acervo/wix-56.jpg","wix-63":"img/acervo/wix-63.jpg","wix-67":"img/acervo/wix-67.jpg","wix-69":"img/acervo/wix-69.jpg","wix-70":"img/acervo/wix-70.jpg","wix-76":"img/acervo/wix-76.jpg","wix-80":"img/acervo/wix-80.jpg","wix-84":"img/acervo/wix-84.jpg","wix-85":"img/acervo/wix-85.jpg","wix-89":"img/acervo/wix-89.jpg","film-07":"img/acervo/film-07.jpg","film-22":"img/acervo/film-22.jpg","fundo":"media/fundo/paginas.jpg","wix-87":"img/acervo/wix-87.jpg","wix-83":"img/acervo/wix-83.jpg","Orion":"img/acervo/Orion.jpg","Calder":"img/acervo/Calder.jpg","Lelong":"img/acervo/Lelong.jpg"};
 const selections={"externas":[12,33,9,16,0,4,7,19,24,35,"wix-49","wix-55","wix-56","wix-67"],"internas":[2,28,6,61,11,13,65,18,71,20,"wix-63","wix-69","wix-70","wix-76"],"fotomontagem":[3],"plantas":[75,72,90,"wix-83","wix-87"],"master-plan":[77,81,88,"wix-85"],"estandes":[73,74],"modelagem-arquitetura":["mod1","mod2","mod3","mod4"],"assets":["Orion","Calder","Lelong"]};
 const films=[{"poster":"film-22","src":"media/filme-22.mp4"},
  {"src":"media/wix/2026-10-29_c0_e036932d.mp4","vertical":true},
@@ -127,8 +127,8 @@ function setBackdrop(key){
  if(!box.firstChild||img.complete)swap();else{img.onload=img.onerror=swap;setTimeout(swap,1500)}
 }
 // Deixa as duas imagens de fundo já no cache do navegador.
-['film-22'].forEach(k=>{const i=new Image();i.src=mini(photos[k])});
-setBackdrop('film-22');
+['fundo'].forEach(k=>{const i=new Image();i.src=mini(photos[k])});
+setBackdrop('fundo');
 // Filme de fundo: mostra a imagem parada (poster) até haver dados suficientes para tocar sem travar.
 // Online o filme chega aos poucos; tocar antes disso causa o "tranco" (para e recomeça).
 function smoothPlay(video){
@@ -140,7 +140,7 @@ function smoothPlay(video){
 }
 function pageFilm(){
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- return '<video class="page-film" muted loop playsinline preload="auto" poster="'+photos['film-22']+'"'+' aria-hidden="true"><source src="media/filme-22.mp4" type="video/mp4"></video><div class="page-film-shade" aria-hidden="true"></div>';
+ return '<video class="page-film" muted loop playsinline preload="auto" poster="'+photos.fundo+'"'+' aria-hidden="true"><source src="media/fundo/paginas.mp4" type="video/mp4"></video><div class="page-film-shade" aria-hidden="true"></div>';
 }
 function filmGallery(title){
  const players=films.map(({src,poster},index)=>
@@ -322,7 +322,7 @@ document.addEventListener('submit',async event=>{
 });
 
 function render(){
- const raw=location.hash.slice(1); const id=(raw==='trabalhos'?'projetos':raw)||'home'; document.body.classList.toggle('home',id==='home'); document.body.classList.toggle('work-page',id==='projetos'); document.body.classList.toggle('services-page',id==='servicos'); document.body.classList.toggle('about-page',id==='sobre'); document.body.classList.toggle('blog-page',id==='blog'); setBackdrop('film-22'); document.body.classList.toggle('archviz-page',id==='archviz'); const i=work.findIndex(row=>row[0]===id);
+ const raw=location.hash.slice(1); const id=(raw==='trabalhos'?'projetos':raw)||'home'; document.body.classList.toggle('home',id==='home'); document.body.classList.toggle('work-page',id==='projetos'); document.body.classList.toggle('services-page',id==='servicos'); document.body.classList.toggle('about-page',id==='sobre'); document.body.classList.toggle('blog-page',id==='blog'); setBackdrop('fundo'); document.body.classList.toggle('archviz-page',id==='archviz'); const i=work.findIndex(row=>row[0]===id);
  const chapter=chapters.find(row=>row[0]===id); let page;
  if(id==='home') page='<section class="landing">'+landingFilm()+
   '<div class="landing-content"><p class="landing-kicker">Saulo Morais · Arquiteto e urbanista</p>'+
@@ -578,7 +578,7 @@ function workIndex(){
    '<span class="work-arrow" aria-hidden="true">↗</span></a></li>';
  }).join('');
  return '<section class="work-index">'+
-  '<img class="work-film" src="'+photos['film-22']+'" alt="" aria-hidden="true" decoding="async">'+
+  '<img class="work-film" src="'+photos.fundo+'" alt="" aria-hidden="true" decoding="async">'+
   '<div class="work-shade" aria-hidden="true"></div>'+
   '<div class="work-inner"><div class="work-top"><div class="work-title"><h1 class="work-heading">Trabalhos</h1></div><p class="work-hint tag">'+localized('Do projeto de um espaço à imagem que permite percorrê-lo. Explore por disciplina.')+'</p></div>'+
   '<ol class="work-list">'+items+'</ol></div>'+
@@ -603,17 +603,16 @@ function initWorkIndex(){
 }
 
 /* ---------- Filmes no fundo da abertura (referência: Binyan)
-   Alterna a cabana (horizontal) e o Porto Real (vertical, com o carro na rua) com fusão. ---------- */
+   Só empreendimentos, sem textos, alternando cenas horizontais (tela cheia) e verticais, com fusão.
+   Para mudar: ponha nome.mp4 e nome.jpg (1º quadro) em media/fundo/ e edite a lista. true = vertical. ---------- */
+const reelScenes=[['piscina'],['fachada',true],['living'],['porto-real',true],['suite'],['torre',true],['vale-das-rosas',true]];
 function landingFilm(){
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  return '<div class="landing-reel" aria-hidden="true">'+
-   '<div class="reel-clip is-on"><video class="reel-video" muted playsinline preload="auto" poster="'+photos['film-22']+'"><source src="media/filme-22.mp4" type="video/mp4"></video></div>'+
-   // Depois da cabana entram clipes do Charlotte sem textos (fachada, suíte, living), verticais à direita sobre a imagem desfocada; depois volta para a cabana.
-   '<div class="reel-clip reel-tall"><img class="reel-blur" src="charlotte/img/fachada.jpg" alt="" decoding="async"><video class="reel-video" muted playsinline preload="metadata" poster="charlotte/img/fachada.jpg"><source src="media/home-charlotte-fachada.mp4" type="video/mp4"></video></div>'+
-   '<div class="reel-clip reel-tall"><img class="reel-blur" src="charlotte/img/suite.jpg" alt="" decoding="async"><video class="reel-video" muted playsinline preload="metadata"><source src="media/home-charlotte-suite.mp4" type="video/mp4"></video></div>'+
-   '<div class="reel-clip reel-tall"><img class="reel-blur" src="charlotte/img/living.jpg" alt="" decoding="async"><video class="reel-video" muted playsinline preload="metadata"><source src="media/home-charlotte-living.mp4" type="video/mp4"></video></div>'+
-   // Para alternar com outro filme, acrescente aqui outro bloco reel-clip (ex.: Porto Real = media/filme-07.mp4, classe reel-tall).
-
+   reelScenes.map(([name,tall],i)=>{const base='media/fundo/'+name;
+    return '<div class="reel-clip'+(tall?' reel-tall':'')+(i?'':' is-on')+'">'+(tall?'<img class="reel-blur" src="'+base+'.jpg" alt="" decoding="async">':'')+
+     '<video class="reel-video" muted playsinline preload="'+(i?'none':'auto')+'" poster="'+base+'.jpg"><source src="'+base+'.mp4" type="video/mp4"></video></div>';
+   }).join('')+
   '</div><div class="landing-shade" aria-hidden="true"></div>'+
   '<button type="button" class="particle-toggle film-toggle" aria-pressed="'+(!still)+'">'+(still?'Retomar movimento':'Pausar movimento')+'</button>';
 }
@@ -625,7 +624,9 @@ function initReel(autoplay){
  const state={clips,active:0,playing:false};
  reelState=state;
  function current(){return clips[state.active].querySelector('.reel-video')}
- function play(){smoothPlay(current());state.playing=true}
+ function play(){smoothPlay(current());state.playing=true;
+  // já vai baixando a próxima cena, para a troca não travar
+  const next=clips[(state.active+1)%clips.length].querySelector('.reel-video');if(next.preload!=='auto'){next.preload='auto';next.load()}}
  function advance(){
   if(reelState!==state)return;
   const next=(state.active+1)%clips.length;

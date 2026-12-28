@@ -400,7 +400,7 @@ body.about-page .site-backdrop-image,body.services-page .site-backdrop-image,bod
 @media (hover:none),(max-width:760px){.work-word{font-size:clamp(35px,10vw,66px)}}
 .work-word{line-height:1.06;padding-bottom:0}
 
-/* ---------- Abertura: cabana + Porto Real em sequência, com fusão ---------- */
+/* ---------- Abertura: filmes dos empreendimentos em sequência, com fusão ---------- */
 .landing-reel{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#100e0d}
 .reel-clip{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease,transform 8s linear;transform:scale(1.06)}
 .reel-clip.is-on{opacity:1;transform:scale(1)}
@@ -408,12 +408,13 @@ body.about-page .site-backdrop-image,body.services-page .site-backdrop-image,bod
 /* Porto Real é vertical: no computador, aparece inteiro à direita sobre uma versão desfocada dele mesmo */
 .reel-tall .reel-blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.38) saturate(.9)}
 @media (min-aspect-ratio:4/5){
+ .reel-clip:not(.reel-tall) .reel-video{filter:brightness(.8) saturate(.95)}
  .reel-tall .reel-video{left:auto;right:clamp(16px,7vw,140px);width:auto;height:100%;aspect-ratio:9/16;object-fit:cover;filter:brightness(.78) saturate(.95);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 }
 @media(prefers-reduced-motion:reduce){.reel-clip{transition:none;transform:none}}
-/* Clipes verticais do Charlotte (5 s): sem o zoom de 8 s, que cortava no meio e fazia a imagem "tremer"; só a fusão */
-.reel-clip.reel-tall,.reel-clip.reel-tall.is-on{transform:none;transition:opacity 1.4s ease}
+/* Clipes curtos (5 s): sem o zoom de 8 s, que cortava no meio e fazia a imagem "tremer"; só a fusão */
+.reel-clip,.reel-clip.is-on,.reel-clip.reel-tall,.reel-clip.reel-tall.is-on{transform:none;transition:opacity 1.4s ease}
 
 /* Trabalhos — título editorial (teste): serifada itálica, menor, cor areia, sem animação */
 .work-title{display:grid;gap:10px}
