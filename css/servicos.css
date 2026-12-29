@@ -50,12 +50,11 @@ details p{margin:8px 0 0}
 .sp-footlinks{display:flex;flex-wrap:wrap;gap:6px 16px;max-width:640px;font-size:14px}
 @media (max-width:760px){.sp-text{grid-template-columns:1fr}.sp-nav a{font-size:13px;padding:6px 10px}}
 
-/* Botões flutuantes: Instagram e WhatsApp */
+/* Botão flutuante do WhatsApp */
 .social-float{position:fixed;right:max(18px,2.4vw);bottom:calc(var(--nav-gap,24px) + env(safe-area-inset-bottom,0px));z-index:9;display:grid;gap:10px}
 .social-float a{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:#fff;box-shadow:0 8px 22px #0005;transition:transform .2s}
 .social-float svg{width:32px;height:32px}
 .social-float .wa-float{background:#25d366}
-.social-float .ig-float{background:linear-gradient(45deg,#f58529,#dd2a4b 45%,#c32aa3 75%,#8134af)}
 .social-float a:hover{transform:scale(1.07)}
 .social-float a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:900px){.social-float{right:16px}.social-float a{width:50px;height:50px}.social-float svg{width:27px;height:27px}}
