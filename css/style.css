@@ -585,3 +585,6 @@ footer{flex-wrap:wrap}
 /* No site principal o menu fica embaixo: no celular os botões sobem, e o "Pausar movimento" abre espaço */
 .particle-toggle{right:calc(max(18px,2.4vw) + 74px)}
 @media(max-width:900px){.social-float{bottom:calc(var(--nav-gap) + 62px + env(safe-area-inset-bottom,0px))}.particle-toggle{right:80px}}
+/* Trabalhos: as setas ficam à esquerda da coluna do WhatsApp, para nunca encavalar ao rolar */
+.work-arrow{margin-right:max(0px,calc(max(18px,2.4vw) + 80px - var(--page-inset)))}
+@media(max-width:900px){.work-arrow{margin-right:max(0px,calc(80px - var(--page-inset)))}}
