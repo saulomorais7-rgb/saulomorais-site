@@ -49,3 +49,12 @@ details p{margin:8px 0 0}
 .sp-footer small{font-size:14px}
 .sp-footlinks{display:flex;flex-wrap:wrap;gap:6px 16px;max-width:640px;font-size:14px}
 @media (max-width:760px){.sp-text{grid-template-columns:1fr}.sp-nav a{font-size:13px;padding:6px 10px}}
+
+/* Botão flutuante do WhatsApp */
+.wa-float{position:fixed;right:max(18px,2.4vw);bottom:calc(var(--nav-gap,24px) + env(safe-area-inset-bottom,0px));z-index:9;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 19px 0 15px;border-radius:100px;background:#25d366;color:#0b2b18;font-size:14px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 10px 28px #0006;transition:background .2s,transform .2s}
+.wa-float svg{width:25px;height:25px;flex:none}
+.wa-float:hover{background:#3be079;transform:translateY(-2px)}
+.wa-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:900px){.wa-float{right:16px;width:54px;height:54px;padding:0;justify-content:center}.wa-float svg{width:29px;height:29px}.wa-float span{display:none}}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}}
+@media print{.wa-float{display:none}}

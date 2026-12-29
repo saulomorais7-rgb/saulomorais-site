@@ -571,3 +571,15 @@ footer{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.landing-stats{animation:none}}
 @media(min-width:900px){.landing-stats{display:inline-flex;vertical-align:middle;margin:0 0 0 clamp(36px,4vw,60px);padding:0 0 0 clamp(36px,4vw,60px);border-top:0;border-left:1px solid #f8f7f338;max-width:none}}
 @media(min-width:421px){body.home .landing h1{font-size:clamp(56px,min(10vw,15vh),154px)}}
+
+/* Botão flutuante do WhatsApp */
+.wa-float{position:fixed;right:max(18px,2.4vw);bottom:calc(var(--nav-gap,24px) + env(safe-area-inset-bottom,0px));z-index:9;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 19px 0 15px;border-radius:100px;background:#25d366;color:#0b2b18;font-size:14px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 10px 28px #0006;transition:background .2s,transform .2s}
+.wa-float svg{width:25px;height:25px;flex:none}
+.wa-float:hover{background:#3be079;transform:translateY(-2px)}
+.wa-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:900px){.wa-float{right:16px;width:54px;height:54px;padding:0;justify-content:center}.wa-float svg{width:29px;height:29px}.wa-float span{display:none}}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}}
+@media print{.wa-float{display:none}}
+/* No site principal o menu fica embaixo: no celular o botão sobe, e o "Pausar movimento" abre espaço */
+.particle-toggle{right:calc(max(18px,2.4vw) + 150px)}
+@media(max-width:900px){.wa-float{bottom:calc(var(--nav-gap) + 62px + env(safe-area-inset-bottom,0px))}.particle-toggle{right:84px}}

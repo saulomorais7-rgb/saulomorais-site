@@ -455,6 +455,8 @@ function preferredLanguage(){
 let language=preferredLanguage();
 const localized=value=>language==='pt'?value:language==='es'?translateSpanish(translate(value)):translate(value);
 function applyLanguage(){
+ const wa=document.querySelector('.wa-float');
+ if(wa){wa.href='https://wa.me/'+digits(CONTACT.whatsapp)+'?text='+encodeURIComponent((contactText[language]||contactText.pt).hello);wa.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':language==='es'?'Conversar por WhatsApp':'Conversar no WhatsApp');}
  document.documentElement.lang=language==='pt'?'pt-BR':language;
  permanent.forEach(([element,value])=>element.textContent=localized(value));
  document.querySelector('nav').setAttribute('aria-label',language==='en'?'Main menu':language==='es'?'Menú principal':'Menu principal');
