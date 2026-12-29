@@ -588,3 +588,5 @@ footer{flex-wrap:wrap}
 /* Trabalhos: as setas ficam à esquerda da coluna do WhatsApp, para nunca encavalar ao rolar */
 .work-arrow{margin-right:max(0px,calc(max(18px,2.4vw) + 80px - var(--page-inset)))}
 @media(max-width:900px){.work-arrow{margin-right:max(0px,calc(80px - var(--page-inset)))}}
+/* Títulos de Trabalhos: sem recorte, para a última letra aparecer inteira */
+.work-word,.ltr-word{overflow:visible}
