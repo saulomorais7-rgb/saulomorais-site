@@ -590,3 +590,6 @@ footer{flex-wrap:wrap}
 @media(max-width:900px){.work-arrow{margin-right:max(0px,calc(80px - var(--page-inset)))}}
 /* Títulos de Trabalhos: sem recorte, para a última letra aparecer inteira */
 .work-word,.ltr-word{overflow:visible}
+/* Títulos de Trabalhos: letras menos apertadas e legenda abaixo da perna do "j" e do "g" */
+.work-word{letter-spacing:-.045em}
+.work-sub{margin-top:clamp(12px,1.7vw,26px)}
